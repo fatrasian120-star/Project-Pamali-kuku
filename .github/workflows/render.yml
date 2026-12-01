@@ -1,0 +1,38 @@
+name: Render Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      resolusi:
+        description: "Ukuran video akhir"
+        default: "1080x1920"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Pasang ffmpeg, font, espeak-ng (cadangan suara)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng
+
+      - name: Pasang paket Python
+        run: pip install -r requirements.txt
+
+      - name: Render video
+        run: python render.py --out hasil.mp4 --size "${{ inputs.resolusi }}" --require-voice
+
+      - name: Unggah hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-pamali-kuku
+          path: hasil.mp4
+          retention-days: 14
