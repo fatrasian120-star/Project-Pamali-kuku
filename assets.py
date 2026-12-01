@@ -303,6 +303,36 @@ def pintu(state):
     return p.done()
 
 
+def piring(state):
+    p = Pen(220, 150)
+    p.ell([8, 70, 212, 140], (245, 245, 250, 255), 5)
+    p.ell([34, 84, 186, 128], (225, 230, 245, 255), 3)
+    if state in ("full", "tilt"):
+        p.ell([62, 40, 158, 112], (255, 255, 255, 255), 5)
+        for x, y in ((84, 62), (104, 52), (126, 66), (96, 82), (118, 84)):
+            p.ell([x - 4, y - 3, x + 4, y + 3], (235, 232, 215, 255))
+        p.ell([112, 78, 172, 112], (160, 96, 50, 255), 4)
+        p.ell([40, 86, 88, 114], (80, 160, 70, 255), 4)
+    im = p.done()
+    if state == "tilt":
+        q = Pen(220, 150)
+        q.im.paste(im.resize((220 * S, 150 * S), Image.LANCZOS), (0, 0))
+        im = q.im.resize((220, 150), Image.LANCZOS).rotate(38, expand=True, resample=Image.BICUBIC)
+        d = ImageDraw.Draw(im)
+        for x, y in ((24, 30), (50, 14), (16, 64), (70, 8), (36, 48)):
+            d.ellipse([x, y, x + 8, y + 6], fill=(245, 242, 225, 255), outline=INK)
+    return im
+
+
+def nasi():
+    p = Pen(180, 110)
+    p.ell([10, 50, 170, 104], (255, 255, 255, 255), 5)
+    p.ell([32, 16, 148, 90], (255, 255, 255, 255), 5)
+    for x, y in ((60, 44), (90, 30), (112, 52), (78, 66), (46, 78), (130, 84), (150, 70)):
+        p.ell([x - 5, y - 3, x + 5, y + 3], (225, 222, 205, 255), 2)
+    return p.done()
+
+
 BUILD = {
     "pelita": pelita, "lampu_led": lampu_led, "meja": meja, "dipan": dipan,
     "gunting_kuku": gunting_kuku, "pisau": pisau, "tangan": tangan, "plester": plester,
@@ -311,6 +341,10 @@ BUILD = {
     "pintu_neutral": lambda: pintu("closed"), "pintu_talk": lambda: pintu("closed"),
     "pintu_smile": lambda: pintu("closed"), "pintu_annoyed": lambda: pintu("closed"),
     "pintu_surprised": lambda: pintu("half"), "pintu_scared": lambda: pintu("open"),
+    "piring": lambda: piring("full"), "piring_neutral": lambda: piring("full"), "piring_talk": lambda: piring("full"),
+    "piring_smile": lambda: piring("full"), "piring_annoyed": lambda: piring("full"),
+    "piring_surprised": lambda: piring("tilt"), "piring_scared": lambda: piring("empty"),
+    "nasi": nasi, "nasi_neutral": nasi,
     "silang": lambda: badge("silang"), "centang": lambda: badge("centang"),
     "seru": lambda: badge("seru"), "tanya": lambda: badge("tanya"),
 }

@@ -1,0 +1,169 @@
+{
+  "judul": "Kenapa Dilarang Makan Sambil Berdiri? (Pamali vs Sains)",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "suara": {"edge": "id-ID-ArdiNeural", "rate": "-3%", "pitch": "+0Hz", "espeak": "id"},
+  "jeda_adegan": 0.55,
+  "transisi_detik": 0.4,
+  "catatan_fakta": "Mitos 'makan sambil berdiri bikin pendek umur / rezeki seret' tidak punya dasar ilmiah, dan tidak ada bukti kuat bahwa makan berdiri berbahaya per se. Fakta umum: makan terburu-buru atau sambil sibuk berjalan membuat orang lebih mudah tersedak dan tumpah, serta kurang sadar kapan kenyang (penelitian makan teralihkan perhatian). Bahwa pamali ini dibuat untuk mengajarkan adab makan tenang bersama adalah tafsir yang diduga, bukan bukti tunggal.",
+
+  "adegan": [
+    {
+      "id": 1, "jenis": "world", "env": "room_day", "lens": 28,
+      "narasi": "Dilarang makan sambil berdiri? Katanya nanti pendek umur dan rezeki seret. Padahal alasan aslinya bukan itu.",
+      "props": [
+        {"s": "meja", "pos": [0.1, 6.0, 0], "h": 0.6},
+        {"s": "dipan", "pos": [-2.6, 7.6, 0], "h": 0.9}
+      ],
+      "chars": [
+        {"n": "raka", "pos": [-1.0, 5.0, 0], "h": 1.15, "talk": [[0.05, 0.5]], "expr": [[0.0, "smile"]], "pop": 0.0, "hops": [0.05, 0.5, 4], "hold": {"s": "piring", "dx": 0.4, "dz": 0.48, "h": 0.24}},
+        {"n": "nenek", "pos": [1.3, 5.4, 0], "h": 1.55, "expr": [[0.0, "neutral"], [0.4, "surprised"], [0.62, "annoyed"]], "pop": 0.1}
+      ],
+      "shots": [{"a": 0, "b": 1, "from": [0.2, 0.4, 1.3], "to": [0.4, 3.0, 1.15], "look_from": [0.2, 6.0, 1.0], "look_to": [0.3, 5.3, 1.05], "handheld": 0.004}],
+      "teks": [{"a": 0.02, "b": 0.6, "isi": "MAKAN BERDIRI = PENDEK UMUR?", "gaya": "hook"}, {"a": 0.64, "b": 0.98, "isi": "Alasan aslinya bukan itu...", "gaya": "judul"}],
+      "sfx": [[0.0, "pop"], [0.1, "pop"], [0.42, "tring"], [0.62, "whoosh"]],
+      "transisi": "dissolve"
+    },
+    {
+      "id": 2, "jenis": "world", "env": "room_day", "lens": 30,
+      "narasi": "Siang itu, Raka makan sambil berdiri dan berlari-lari kecil. Nenek langsung menegur. Jangan! Pamali!",
+      "props": [
+        {"s": "meja", "pos": [0.1, 6.0, 0], "h": 0.6},
+        {"s": "dipan", "pos": [-2.6, 7.6, 0], "h": 0.9}
+      ],
+      "chars": [
+        {"n": "raka", "pos": [-1.6, 4.8, 0], "h": 1.15, "talk": [[0.0, 0.55]], "expr": [[0.0, "smile"], [0.62, "scared"]], "moves": [[0.0, 0.55, [-0.2, 5.0, 0]]], "hops": [0.0, 0.55, 5], "hold": {"s": "piring", "dx": 0.4, "dz": 0.48, "h": 0.24}},
+        {"n": "nenek", "pos": [1.6, 5.6, 0], "h": 1.55, "talk": [[0.6, 1.0]], "expr": [[0.0, "neutral"], [0.55, "surprised"]], "pop": 0.45, "shake": [0.68, 0.92, 0.05]}
+      ],
+      "shots": [
+        {"a": 0.0, "b": 0.55, "from": [-1.4, 0.2, 1.1], "to": [-0.6, 2.2, 1.05], "look_from": [-1.0, 4.9, 0.9], "look_to": [-0.2, 5.0, 0.9], "handheld": 0.005},
+        {"a": 0.55, "b": 1.0, "from": [-0.6, 2.2, 1.05], "to": [0.8, 2.8, 1.25], "look_from": [-0.2, 5.0, 0.9], "look_to": [1.5, 5.6, 1.0], "handheld": 0.009}
+      ],
+      "teks": [{"a": 0.68, "b": 0.98, "isi": "PAMALI!", "gaya": "seru"}],
+      "sfx": [[0.02, "pop"], [0.3, "pop"], [0.58, "tring"], [0.68, "pop"]],
+      "transisi": "push"
+    },
+    {
+      "id": 3, "jenis": "world", "env": "room_day", "lens": 30,
+      "narasi": "Raka heran. Kan makanannya sama saja? Nenek tersenyum, lalu mengajaknya duduk dan bercerita.",
+      "props": [
+        {"s": "meja", "pos": [0.1, 6.0, 0], "h": 0.6},
+        {"s": "dipan", "pos": [-2.6, 7.6, 0], "h": 0.9}
+      ],
+      "chars": [
+        {"n": "raka", "pos": [-1.0, 4.9, 0], "h": 1.15, "talk": [[0.1, 0.45]], "expr": [[0.0, "annoyed"], [0.5, "neutral"]], "hold": {"s": "piring", "dx": 0.4, "dz": 0.48, "h": 0.24}},
+        {"n": "nenek", "pos": [1.4, 5.5, 0], "h": 1.55, "talk": [[0.55, 1.0]], "expr": [[0.0, "neutral"], [0.5, "smile"]]}
+      ],
+      "bubble": [{"a": 0.12, "b": 0.45, "s": "tanya", "pos": [-1.0, 4.9, 1.55], "h": 0.5}],
+      "shots": [
+        {"a": 0.0, "b": 0.5, "from": [1.4, 1.2, 1.35], "to": [0.8, 2.4, 1.25], "look_from": [-1.0, 4.9, 1.0], "look_to": [-1.0, 4.9, 1.0], "handheld": 0.006},
+        {"a": 0.5, "b": 1.0, "from": [0.8, 2.4, 1.25], "to": [-0.6, 2.6, 1.2], "look_from": [-1.0, 4.9, 1.0], "look_to": [1.4, 5.5, 1.1]}
+      ],
+      "teks": [{"a": 0.12, "b": 0.45, "isi": "Kan makanannya sama?", "gaya": "judul"}],
+      "sfx": [[0.12, "tring"], [0.5, "chime"]],
+      "transisi": "iris"
+    },
+    {
+      "id": 4, "jenis": "world", "env": "room_day", "lens": 30,
+      "narasi": "Saat berdiri, orang cenderung makan buru-buru dan tidak fokus.",
+      "props": [
+        {"s": "meja", "pos": [0.1, 6.0, 0], "h": 0.6},
+        {"s": "dipan", "pos": [-2.6, 7.6, 0], "h": 0.9}
+      ],
+      "chars": [
+        {"n": "raka", "pos": [-1.4, 5.0, 0], "h": 1.15, "talk": "all", "expr": [[0.0, "smile"]], "moves": [[0.0, 1.0, [0.8, 5.0, 0]]], "hops": [0.0, 1.0, 8], "hold": {"s": "piring", "dx": 0.4, "dz": 0.48, "h": 0.24}}
+      ],
+      "shots": [{"a": 0, "b": 1, "from": [-1.8, 1.0, 1.3], "to": [0.6, 2.2, 1.2], "look_from": [-1.2, 5.0, 0.9], "look_to": [0.8, 5.0, 0.9], "handheld": 0.006}],
+      "teks": [{"a": 0.05, "b": 0.5, "isi": "Berdiri = makan buru-buru", "gaya": "judul"}, {"a": 0.52, "b": 0.98, "isi": "Tidak fokus!", "gaya": "seru"}],
+      "sfx": [[0.0, "whoosh"], [0.3, "pop"], [0.55, "pop"], [0.8, "pop"]],
+      "transisi": "push"
+    },
+    {
+      "id": 5, "jenis": "world", "env": "room_day", "lens": 30,
+      "narasi": "Makan terburu-buru bikin mudah tersedak, dan makanan gampang tumpah.",
+      "props": [
+        {"s": "meja", "pos": [0.1, 6.0, 0], "h": 0.6},
+        {"s": "dipan", "pos": [-2.6, 7.6, 0], "h": 0.9}
+      ],
+      "chars": [
+        {"n": "raka", "pos": [-0.9, 5.0, 0], "h": 1.15, "talk": [[0.0, 0.4]], "expr": [[0.0, "smile"], [0.42, "surprised"], [0.6, "scared"]], "shake": [0.6, 0.9, 0.04], "hops": [0.0, 0.4, 3]},
+        {"n": "piring", "pos": [-0.5, 5.0, 0.5], "h": 0.24, "expr": [[0.0, "neutral"], [0.42, "surprised"], [0.62, "scared"]], "moves": [[0.42, 0.62, [-0.1, 5.1, 0.02]]]},
+        {"n": "nasi", "pos": [-0.05, 5.0, 0], "h": 0.17, "expr": [[0.0, "neutral"]], "pop": 0.62}
+      ],
+      "bubble": [{"a": 0.62, "b": 0.98, "s": "seru", "pos": [-0.9, 5.0, 1.5], "h": 0.5}],
+      "shots": [{"a": 0, "b": 1, "from": [-0.4, 0.8, 1.2], "to": [-0.6, 2.6, 1.0], "look_from": [-0.8, 5.0, 0.7], "look_to": [-0.6, 5.0, 0.4], "handheld": 0.006}],
+      "teks": [{"a": 0.05, "b": 0.5, "isi": "Mudah tersedak", "gaya": "judul"}, {"a": 0.62, "b": 0.98, "isi": "BYUR! Tumpah!", "gaya": "seru"}],
+      "sfx": [[0.0, "pop"], [0.42, "tring"], [0.62, "thud"], [0.64, "pop"]],
+      "transisi": "dissolve"
+    },
+    {
+      "id": 6, "jenis": "cards", "bg": "#4a3a2a", "bg2": "#1f1812",
+      "narasi": "Makan sambil sibuk atau berjalan juga membuat kita kurang sadar kapan sudah kenyang.",
+      "layers": [
+        {"s": "piring_neutral", "x": 0.5, "y": 0.46, "w": 0.46, "a": 0.03, "anim": "pop", "z": 0.8},
+        {"s": "raka_surprised", "x": 0.24, "y": 0.8, "w": 0.2, "a": 0.3, "anim": "pop", "z": 1.1},
+        {"s": "tanya", "x": 0.82, "y": 0.34, "w": 0.14, "a": 0.5, "anim": "pop", "z": 1.3},
+        {"s": "tanya", "x": 0.18, "y": 0.4, "w": 0.1, "a": 0.65, "anim": "pop", "z": 1.3}
+      ],
+      "cam2d": {"zoom_from": 1.0, "zoom_to": 1.12, "pan_from": [0, 0], "pan_to": [-0.02, 0.0]},
+      "teks": [{"a": 0.05, "b": 0.55, "isi": "Sambil sibuk = kurang sadar kenyang", "gaya": "judul"}, {"a": 0.58, "b": 0.98, "isi": "Jadi makan berlebihan", "gaya": "kecil"}],
+      "sfx": [[0.03, "pop"], [0.3, "pop"], [0.5, "tring"], [0.65, "tring"]],
+      "transisi": "dissolve"
+    },
+    {
+      "id": 7, "jenis": "world", "env": "room_night", "lens": 30,
+      "narasi": "Dulu orang makan bersama sambil duduk di tikar. Duduk membuat makan lebih tenang, dan keluarga berkumpul.",
+      "props": [
+        {"s": "meja", "pos": [0.1, 6.0, 0], "h": 0.6},
+        {"s": "pelita", "pos": [0.1, 6.0, 0.6], "h": 0.42, "light": 3.4},
+        {"s": "piring", "pos": [-0.3, 6.0, 0.6], "h": 0.2},
+        {"s": "dipan", "pos": [-2.6, 7.6, 0], "h": 0.9}
+      ],
+      "chars": [
+        {"n": "rakasit", "pos": [-1.0, 5.1, 0], "h": 1.03, "expr": [[0.0, "smile"]], "pop": 0.0},
+        {"n": "nenek", "pos": [1.2, 5.3, 0], "h": 1.55, "talk": "all", "expr": [[0.0, "smile"]]}
+      ],
+      "shots": [{"a": 0, "b": 1, "from": [1.8, 1.0, 1.3], "to": [-0.2, 2.6, 1.15], "look_from": [0.8, 5.4, 0.9], "look_to": [-0.1, 5.4, 0.9], "handheld": 0.004}],
+      "teks": [{"a": 0.05, "b": 0.5, "isi": "Dulu makan duduk di tikar", "gaya": "judul"}, {"a": 0.52, "b": 0.98, "isi": "Tenang & berkumpul", "gaya": "judul"}],
+      "sfx": [[0.0, "chime"], [0.5, "tring"]],
+      "transisi": "iris"
+    },
+    {
+      "id": 8, "jenis": "world", "env": "room_night", "lens": 30,
+      "narasi": "Jadi pamali ini cara orang tua dulu mengajarkan adab dan makan dengan tenang.",
+      "props": [
+        {"s": "meja", "pos": [0.1, 6.0, 0], "h": 0.6},
+        {"s": "pelita", "pos": [0.1, 6.0, 0.6], "h": 0.42, "light": 3.4},
+        {"s": "piring", "pos": [-0.3, 6.0, 0.6], "h": 0.2},
+        {"s": "dipan", "pos": [-2.6, 7.6, 0], "h": 0.9}
+      ],
+      "chars": [
+        {"n": "rakasit", "pos": [-1.0, 5.1, 0], "h": 1.03, "expr": [[0.0, "neutral"], [0.55, "smile"]], "hops": [0.55, 0.8, 2]},
+        {"n": "nenek", "pos": [1.0, 5.3, 0], "h": 1.55, "talk": "all", "expr": [[0.0, "smile"]]}
+      ],
+      "shots": [{"a": 0, "b": 1, "from": [-1.6, 1.4, 1.2], "to": [0.4, 2.8, 1.2], "look_from": [-1.0, 5.2, 0.8], "look_to": [0.6, 5.4, 1.0], "handheld": 0.004}],
+      "teks": [{"a": 0.05, "b": 0.45, "isi": "Pamali = ajarkan adab", "gaya": "judul"}, {"a": 0.48, "b": 0.98, "isi": "Penjelasan yang diduga (kearifan lokal)", "gaya": "kecil"}],
+      "sfx": [[0.0, "chime"], [0.55, "pop"]],
+      "transisi": "dissolve"
+    },
+    {
+      "id": 9, "jenis": "world", "env": "room_day", "lens": 28,
+      "narasi": "Sekarang boleh sesekali makan berdiri, tapi duduk tetap lebih nyaman dan aman. Pamali apa lagi yang kamu tahu? Tulis di komentar!",
+      "props": [
+        {"s": "meja", "pos": [0.1, 6.0, 0], "h": 0.6},
+        {"s": "piring", "pos": [-0.3, 6.0, 0.6], "h": 0.2},
+        {"s": "dipan", "pos": [-2.6, 7.6, 0], "h": 0.9}
+      ],
+      "chars": [
+        {"n": "rakasit", "pos": [-1.0, 5.1, 0], "h": 1.03, "talk": [[0.5, 1.0]], "expr": [[0.0, "smile"]], "hops": [0.0, 0.3, 2]},
+        {"n": "nenek", "pos": [1.2, 5.3, 0], "h": 1.55, "expr": [[0.0, "smile"]]}
+      ],
+      "bubble": [{"a": 0.5, "b": 1.0, "s": "tanya", "pos": [-1.0, 5.1, 1.35], "h": 0.5}],
+      "shots": [{"a": 0, "b": 1, "from": [0.0, -0.4, 1.4], "to": [0.1, 2.4, 1.2], "look_from": [0.1, 5.2, 1.0], "look_to": [0.1, 5.2, 1.0], "handheld": 0.003}],
+      "teks": [{"a": 0.05, "b": 0.45, "isi": "Duduk lebih nyaman & aman", "gaya": "judul"}, {"a": 0.52, "b": 1.0, "isi": "Pamali apa lagi yang kamu tahu? Komen!", "gaya": "hook"}],
+      "sfx": [[0.0, "chime"], [0.5, "tring"], [0.92, "chime"]],
+      "transisi": "none"
+    }
+  ]
+}
