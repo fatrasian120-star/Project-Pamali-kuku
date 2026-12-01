@@ -60,7 +60,10 @@ class Pen:
 
 # ---------------------------------------------------------------- karakter
 def char(kind, expr):
-    w, h = 300, 600
+    sit = kind == "rakasit"
+    if sit:
+        kind = "raka"
+    w, h = 300, (540 if sit else 600)
     p = Pen(w, h)
     cx = w // 2
     if kind == "nenek":
@@ -68,9 +71,14 @@ def char(kind, expr):
     else:
         skin, hair, cloth, sarung = (250, 250, 248, 255), (30, 28, 40, 255), (210, 70, 60, 255), (60, 90, 150, 255)
     # kaki
-    for dx in (-34, 34):
-        p.line([(cx + dx, 440), (cx + dx, 575)], 8)
-        p.ell([cx + dx - 24, 565, cx + dx + 24, 592], INK)
+    if sit:
+        p.ell([cx - 118, 440, cx + 118, 530], sarung, 5)
+        for dx in (-92, 92):
+            p.ell([cx + dx - 26, 495, cx + dx + 26, 532], skin, 4)
+    else:
+        for dx in (-34, 34):
+            p.line([(cx + dx, 440), (cx + dx, 575)], 8)
+            p.ell([cx + dx - 24, 565, cx + dx + 24, 592], INK)
     # badan
     p.rect([cx - 88, 300, cx + 88, 465], cloth, 5, 62)
     if kind == "nenek":
@@ -274,15 +282,39 @@ def koin():
     return p.done()
 
 
+def pintu(state):
+    p = Pen(300, 520)
+    p.rect([8, 8, 292, 516], (88, 54, 32, 255), 6)
+    p.rect([28, 28, 272, 516], (24, 30, 56, 255), 0)
+    if state == "closed":
+        pts = [(28, 28), (272, 28), (272, 516), (28, 516)]
+    elif state == "half":
+        pts = [(28, 28), (196, 52), (196, 492), (28, 516)]
+    else:
+        pts = [(28, 28), (118, 74), (118, 470), (28, 516)]
+    p.poly(pts, (150, 100, 58, 255), 5)
+    x0, x1 = pts[0][0], pts[1][0]
+    for k in range(1, 4):
+        xx = x0 + (x1 - x0) * k / 4
+        p.line([(xx, pts[0][1] + (pts[1][1] - pts[0][1]) * k / 4), (xx, pts[3][1] + (pts[2][1] - pts[3][1]) * k / 4)], 3, (110, 70, 40, 255))
+    hx = x0 + (x1 - x0) * 0.85
+    hy = 272 + (pts[1][1] - 28) * 0.8 * 0.85
+    p.ell([hx - 11, hy - 11, hx + 11, hy + 11], (240, 200, 90, 255), 4)
+    return p.done()
+
+
 BUILD = {
     "pelita": pelita, "lampu_led": lampu_led, "meja": meja, "dipan": dipan,
     "gunting_kuku": gunting_kuku, "pisau": pisau, "tangan": tangan, "plester": plester,
     "kuku": kuku, "rumah": rumah, "pohon": pohon, "pagar": pagar,
     "sapu": sapu, "koin": koin, "sapu_neutral": sapu, "koin_neutral": koin,
+    "pintu_neutral": lambda: pintu("closed"), "pintu_talk": lambda: pintu("closed"),
+    "pintu_smile": lambda: pintu("closed"), "pintu_annoyed": lambda: pintu("closed"),
+    "pintu_surprised": lambda: pintu("half"), "pintu_scared": lambda: pintu("open"),
     "silang": lambda: badge("silang"), "centang": lambda: badge("centang"),
     "seru": lambda: badge("seru"), "tanya": lambda: badge("tanya"),
 }
-for _k in ("nenek", "raka"):
+for _k in ("nenek", "raka", "rakasit"):
     for _e in ("neutral", "talk", "smile", "annoyed", "surprised", "scared"):
         BUILD[f"{_k}_{_e}"] = (lambda k=_k, e=_e: char(k, e))
 
