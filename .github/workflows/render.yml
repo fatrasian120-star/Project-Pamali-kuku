@@ -3,6 +3,9 @@ name: Render Short
 on:
   workflow_dispatch:
     inputs:
+      cerita:
+        description: "File cerita (story.json atau story_siul.json)"
+        default: "story.json"
       resolusi:
         description: "Ukuran video akhir"
         default: "1080x1920"
@@ -28,11 +31,11 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Render video
-        run: python render.py --out hasil.mp4 --size "${{ inputs.resolusi }}" --require-voice
+        run: python render.py --story "${{ inputs.cerita }}" --out hasil.mp4 --size "${{ inputs.resolusi }}" --require-voice
 
       - name: Unggah hasil
         uses: actions/upload-artifact@v4
         with:
-          name: short-pamali-kuku
+          name: short-${{ inputs.cerita }}
           path: hasil.mp4
           retention-days: 14
