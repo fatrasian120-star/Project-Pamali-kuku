@@ -256,10 +256,29 @@ def badge(kind):
     return p.done()
 
 
+def sapu():
+    p = Pen(170, 520)
+    p.rect([72, 4, 98, 350], (150, 100, 55, 255), 5, 10)
+    p.poly([(66, 340), (104, 340), (156, 508), (14, 508)], (214, 180, 96, 255), 5)
+    for x in range(26, 150, 13):
+        p.line([(85 + (x - 85) * 0.25, 350), (x, 504)], 2, (150, 115, 55, 255))
+    p.rect([60, 330, 110, 356], (110, 70, 40, 255), 4, 6)
+    return p.done()
+
+
+def koin():
+    p = Pen(100, 100)
+    p.ell([8, 8, 92, 92], (255, 205, 60, 255), 5)
+    p.ell([22, 22, 78, 78], (245, 175, 30, 255), 3)
+    p.arc([20, 20, 60, 60], 200, 270, 5, (255, 245, 190, 255))
+    return p.done()
+
+
 BUILD = {
     "pelita": pelita, "lampu_led": lampu_led, "meja": meja, "dipan": dipan,
     "gunting_kuku": gunting_kuku, "pisau": pisau, "tangan": tangan, "plester": plester,
     "kuku": kuku, "rumah": rumah, "pohon": pohon, "pagar": pagar,
+    "sapu": sapu, "koin": koin, "sapu_neutral": sapu, "koin_neutral": koin,
     "silang": lambda: badge("silang"), "centang": lambda: badge("centang"),
     "seru": lambda: badge("seru"), "tanya": lambda: badge("tanya"),
 }
