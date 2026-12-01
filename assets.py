@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Aset 2D (PNG transparan) digambar dengan Pillow. Ingin gambar sendiri?
+Taruh PNG bernama sama di folder assets/ (mis. assets/nenek_talk.png) dan itu
+otomatis dipakai menggantikan gambar bawaan. Jalankan `python3 assets.py` untuk
+menyimpan semua aset bawaan ke assets/ sebagai contoh."""
+import math
+import os
+
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ASSET_DIR = os.path.join(HERE, "assets")
+INK = (26, 26, 34, 255)
+S = 3
+_cache = {}
+
+
+def font(size):
+    for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+              "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf",
+              "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"):
+        if os.path.exists(p):
+            return ImageFont.truetype(p, size)
+    return ImageFont.load_default()
+
+
+class Pen:
+    def __init__(s, w, h):
+        s.w, s.h = w, h
+        s.im = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
+        s.d = ImageDraw.Draw(s.im)
+
+    def b(s, box):
+        return [v * S for v in box]
+
+    def ell(s, box, fill=None, ow=0):
+        s.d.ellipse(s.b(box), fill=fill, outline=INK if ow else None, width=int(ow * S))
+
+    def rect(s, box, fill=None, ow=3, r=0):
+        s.d.rounded_rectangle(s.b(box), radius=r * S, fill=fill, outline=INK if ow else None, width=int(ow * S))
+
+    def poly(s, pts, fill=None, ow=3):
+        s.d.polygon([(x * S, y * S) for x, y in pts], fill=fill, outline=INK if ow else None)
+        if ow:
+            s.d.line([(x * S, y * S) for x, y in pts + [pts[0]]], fill=INK, width=int(ow * S))
+
+    def line(s, pts, w=4, fill=INK):
+        s.d.line([(x * S, y * S) for x, y in pts], fill=fill, width=int(w * S), joint="curve")
+
+    def arc(s, box, a0, a1, w=4, fill=INK):
+        s.d.arc(s.b(box), a0, a1, fill=fill, width=int(w * S))
+
+    def text(s, xy, t, size, fill=INK):
+        f = font(int(size * S))
+        s.d.text((xy[0] * S, xy[1] * S), t, font=f, fill=fill, anchor="mm")
+
+    def done(s):
+        return s.im.resize((s.w, s.h), Image.LANCZOS)
+
+
+# ---------------------------------------------------------------- karakter
+def char(kind, expr):
+    w, h = 300, 600
+    p = Pen(w, h)
+    cx = w // 2
+    if kind == "nenek":
+        skin, hair, cloth, sarung = (250, 250, 248, 255), (235, 235, 238, 255), (150, 50, 60, 255), (110, 80, 140, 255)
+    else:
+        skin, hair, cloth, sarung = (250, 250, 248, 255), (30, 28, 40, 255), (210, 70, 60, 255), (60, 90, 150, 255)
+    # kaki
+    for dx in (-34, 34):
+        p.line([(cx + dx, 440), (cx + dx, 575)], 8)
+        p.ell([cx + dx - 24, 565, cx + dx + 24, 592], INK)
+    # badan
+    p.rect([cx - 88, 300, cx + 88, 465], cloth, 5, 62)
+    if kind == "nenek":
+        p.rect([cx - 90, 395, cx + 90, 500], sarung, 5, 40)
+    else:
+        p.rect([cx - 88, 410, cx + 88, 470], sarung, 5, 30)
+    for sx in (-1, 1):
+        p.line([(cx + sx * 86, 330), (cx + sx * 118, 420)], 8)
+        p.ell([cx + sx * 118 - 14, 412, cx + sx * 118 + 14, 440], skin, 4)
+    # kepala
+    if kind == "nenek":
+        p.ell([cx - 38, 8, cx + 38, 84], hair, 5)  # sanggul
+    p.ell([cx - 122, 40, cx + 122, 304], skin, 6)
+    if kind == "nenek":
+        p.d.pieslice([(cx - 122) * S, 36 * S, (cx + 122) * S, 300 * S], 195, 345, fill=hair)
+        p.arc([cx - 122, 40, cx + 122, 304], 195, 345, 6)
+    else:
+        p.d.pieslice([(cx - 124) * S, 32 * S, (cx + 124) * S, 300 * S], 180, 360, fill=hair)
+        p.arc([cx - 124, 36, cx + 124, 300], 180, 360, 6)
+    # pipi
+    for sx in (-1, 1):
+        p.ell([cx + sx * 80 - 20, 215, cx + sx * 80 + 20, 238], (255, 190, 190, 150))
+    ey = 190
+    for sx in (-1, 1):
+        x = cx + sx * 48
+        if expr == "smile":
+            p.arc([x - 20, ey - 14, x + 20, ey + 16], 200, 340, 6)
+        elif expr == "surprised":
+            p.ell([x - 17, ey - 22, x + 17, ey + 22], (255, 255, 255, 255), 5)
+            p.ell([x - 6, ey - 8, x + 6, ey + 8], INK)
+        elif expr == "scared":
+            p.ell([x - 15, ey - 20, x + 15, ey + 20], (255, 255, 255, 255), 5)
+            p.ell([x - 4 * sx, ey - 5, x + 5 - 4 * sx, ey + 6], INK)
+        elif expr == "annoyed":
+            p.line([(x - 20, ey), (x + 20, ey)], 6)
+            p.line([(x - 22 * sx * -1, ey - 28 + (10 if sx > 0 else 0)), (x + 22 * sx * -1, ey - 18 - (10 if sx > 0 else 0))], 6)
+        else:
+            p.ell([x - 11, ey - 14, x + 11, ey + 14], INK)
+    my = 250
+    if expr == "talk":
+        p.ell([cx - 24, my - 16, cx + 24, my + 26], (140, 40, 50, 255), 4)
+    elif expr == "smile":
+        p.arc([cx - 42, my - 34, cx + 42, my + 20], 20, 160, 6)
+    elif expr == "surprised":
+        p.ell([cx - 15, my - 8, cx + 15, my + 26], (140, 40, 50, 255), 4)
+    elif expr == "scared":
+        p.line([(cx - 30, my + 10), (cx - 15, my), (cx, my + 10), (cx + 15, my), (cx + 30, my + 10)], 5)
+        p.ell([cx + 92, 110, cx + 110, 146], (150, 210, 255, 255), 3)
+    elif expr == "annoyed":
+        p.line([(cx - 28, my + 8), (cx + 28, my - 4)], 6)
+    else:
+        p.line([(cx - 20, my), (cx + 20, my)], 6)
+    return p.done()
+
+
+# ---------------------------------------------------------------- properti
+def pelita():
+    p = Pen(120, 200)
+    p.poly([(36, 188), (84, 188), (74, 150), (46, 150)], (110, 70, 40, 255), 4)
+    p.ell([34, 120, 86, 160], (120, 80, 45, 255), 4)
+    p.rect([40, 30, 80, 125], (255, 240, 190, 120), 4, 18)
+    p.poly([(60, 40), (74, 88), (60, 118), (46, 88)], (255, 150, 40, 255), 3)
+    p.poly([(60, 66), (68, 96), (60, 112), (52, 96)], (255, 235, 120, 255), 0)
+    return p.done()
+
+
+def lampu_led():
+    p = Pen(120, 200)
+    p.rect([46, 150, 74, 192], (80, 80, 90, 255), 4, 6)
+    p.rect([52, 110, 68, 154], (120, 120, 130, 255), 4)
+    p.ell([24, 20, 96, 112], (255, 250, 200, 255), 5)
+    p.arc([40, 40, 80, 90], 200, 340, 5, (200, 160, 60, 255))
+    return p.done()
+
+
+def meja():
+    p = Pen(400, 200)
+    p.rect([10, 20, 390, 70], (140, 90, 50, 255), 5, 8)
+    for x in (40, 330):
+        p.rect([x, 66, x + 30, 190], (110, 70, 38, 255), 5)
+    return p.done()
+
+
+def dipan():
+    p = Pen(520, 300)
+    p.rect([10, 120, 510, 190], (150, 100, 60, 255), 5, 8)
+    p.rect([30, 90, 490, 130], (200, 80, 80, 255), 5, 14)
+    p.rect([30, 90, 150, 125], (240, 230, 210, 255), 4, 12)
+    for x in (30, 440):
+        p.rect([x, 186, x + 50, 290], (110, 70, 38, 255), 5)
+    return p.done()
+
+
+def gunting_kuku():
+    p = Pen(240, 150)
+    p.rect([20, 70, 200, 112], (190, 195, 205, 255), 5, 14)
+    p.poly([(30, 70), (206, 52), (212, 70), (36, 80)], (150, 155, 168, 255), 5)
+    p.ell([196, 78, 222, 104], (230, 230, 235, 255), 4)
+    p.line([(60, 90), (170, 90)], 3, (120, 125, 140, 255))
+    return p.done()
+
+
+def pisau():
+    p = Pen(500, 140)
+    p.poly([(150, 30), (480, 62), (150, 100)], (225, 230, 238, 255), 5)
+    p.line([(170, 62), (450, 64)], 3, (160, 165, 180, 255))
+    p.rect([14, 40, 160, 92], (120, 72, 38, 255), 5, 18)
+    p.rect([150, 36, 168, 96], (170, 170, 180, 255), 4)
+    return p.done()
+
+
+def tangan():
+    p = Pen(400, 520)
+    skin = (240, 190, 150, 255)
+    p.rect([90, 270, 320, 500], skin, 6, 70)
+    for i, (x, top) in enumerate([(100, 120), (162, 70), (224, 100), (284, 150)]):
+        p.rect([x, top, x + 50, 320], skin, 6, 25)
+        p.rect([x + 8, top + 6, x + 42, top + 46], (255, 225, 215, 255), 4, 14)
+    p.rect([30, 270, 100, 400], skin, 6, 34)
+    p.rect([34, 290, 70, 322], (255, 225, 215, 255), 4, 12)
+    return p.done()
+
+
+def plester():
+    p = Pen(300, 110)
+    p.rect([10, 20, 290, 90], (235, 200, 160, 255), 5, 30)
+    p.rect([110, 20, 190, 90], (250, 230, 200, 255), 4)
+    for x in (130, 150, 170):
+        p.ell([x - 3, 50, x + 3, 60], (200, 150, 110, 255))
+    return p.done().rotate(28, expand=True, resample=Image.BICUBIC)
+
+
+def kuku():
+    p = Pen(120, 80)
+    p.arc([14, -20, 106, 62], 25, 155, 20, INK)
+    p.arc([18, -16, 102, 58], 28, 152, 11, (255, 240, 225, 255))
+    return p.done()
+
+
+def rumah():
+    p = Pen(520, 350)
+    p.rect([50, 150, 470, 345], (222, 200, 165, 255), 5)
+    for x in range(70, 470, 40):
+        p.line([(x, 152), (x, 343)], 2, (170, 140, 105, 255))
+    p.poly([(10, 165), (260, 10), (510, 165)], (150, 70, 45, 255), 5)
+    p.rect([215, 225, 305, 345], (90, 56, 34, 255), 5)
+    p.rect([90, 200, 170, 270], (255, 215, 110, 255), 5)
+    p.line([(130, 200), (130, 270)], 3)
+    p.rect([350, 200, 430, 270], (255, 215, 110, 255), 5)
+    p.line([(390, 200), (390, 270)], 3)
+    return p.done()
+
+
+def pohon():
+    p = Pen(260, 460)
+    p.rect([112, 200, 150, 455], (92, 56, 30, 255), 5)
+    for box, c in [((10, 40, 170, 230), (50, 100, 60)), ((90, 10, 250, 200), (60, 112, 62)), ((50, 0, 210, 150), (72, 126, 70))]:
+        p.ell(list(box), c + (255,), 5)
+    return p.done()
+
+
+def pagar():
+    p = Pen(44, 170)
+    p.rect([8, 6, 34, 166], (190, 160, 95, 255), 4, 8)
+    p.line([(8, 60), (34, 60)], 3)
+    p.line([(8, 118), (34, 118)], 3)
+    return p.done()
+
+
+def badge(kind):
+    p = Pen(200, 200)
+    if kind == "silang":
+        p.ell([10, 10, 190, 190], (255, 255, 255, 255), 8)
+        p.line([(52, 52), (148, 148)], 22, (220, 40, 40, 255))
+        p.line([(148, 52), (52, 148)], 22, (220, 40, 40, 255))
+    elif kind == "centang":
+        p.ell([10, 10, 190, 190], (255, 255, 255, 255), 8)
+        p.line([(48, 104), (86, 142), (152, 62)], 22, (40, 170, 80, 255))
+    else:
+        col = (255, 200, 50, 255) if kind == "seru" else (130, 200, 255, 255)
+        p.ell([10, 10, 190, 190], col, 8)
+        p.text((100, 104), "!" if kind == "seru" else "?", 130)
+    return p.done()
+
+
+BUILD = {
+    "pelita": pelita, "lampu_led": lampu_led, "meja": meja, "dipan": dipan,
+    "gunting_kuku": gunting_kuku, "pisau": pisau, "tangan": tangan, "plester": plester,
+    "kuku": kuku, "rumah": rumah, "pohon": pohon, "pagar": pagar,
+    "silang": lambda: badge("silang"), "centang": lambda: badge("centang"),
+    "seru": lambda: badge("seru"), "tanya": lambda: badge("tanya"),
+}
+for _k in ("nenek", "raka"):
+    for _e in ("neutral", "talk", "smile", "annoyed", "surprised", "scared"):
+        BUILD[f"{_k}_{_e}"] = (lambda k=_k, e=_e: char(k, e))
+
+
+def load(name):
+    """PNG di assets/ didahulukan; kalau tidak ada, pakai gambar bawaan."""
+    if name not in _cache:
+        path = os.path.join(ASSET_DIR, name + ".png")
+        if os.path.exists(path):
+            _cache[name] = Image.open(path).convert("RGBA")
+        else:
+            _cache[name] = BUILD[name]().convert("RGBA")
+    return _cache[name]
+
+
+if __name__ == "__main__":
+    os.makedirs(ASSET_DIR, exist_ok=True)
+    for n, fn in BUILD.items():
+        fn().save(os.path.join(ASSET_DIR, n + ".png"))
+    print("OK:", len(BUILD), "aset ->", ASSET_DIR)
