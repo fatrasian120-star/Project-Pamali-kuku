@@ -1,0 +1,181 @@
+{
+  "judul": "Kenapa Dilarang Bersiul Malam Hari? (Pamali vs Sains)",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "suara": {"edge": "id-ID-ArdiNeural", "rate": "-3%", "pitch": "+0Hz", "espeak": "id"},
+  "jeda_adegan": 0.55,
+  "transisi_detik": 0.4,
+  "catatan_fakta": "Malam lebih sunyi sehingga suara terdengar lebih jelas, dan udara dingin dekat tanah dapat membelokkan suara ke bawah (inversi suhu): ini fakta fisika. Bahwa pamali dibuat untuk menjaga ketenangan malam adalah tafsir yang diduga. Mitos 'siulan memanggil hantu/ular' tidak punya dasar ilmiah.",
+
+  "adegan": [
+    {
+      "id": 1, "jenis": "world", "env": "room_night", "lens": 28,
+      "narasi": "Dilarang bersiul malam-malam? Katanya nanti dipanggil hantu. Padahal alasan aslinya bukan itu.",
+      "props": [
+        {"s": "meja", "pos": [0.1, 6.0, 0], "h": 0.6},
+        {"s": "pelita", "pos": [0.1, 6.0, 0.6], "h": 0.42, "light": 3.4},
+        {"s": "dipan", "pos": [-2.6, 7.6, 0], "h": 0.9}
+      ],
+      "chars": [
+        {"n": "raka", "pos": [-1.1, 5.0, 0], "h": 1.15, "talk": [[0.05, 0.45]], "expr": [[0.0, "smile"]], "pop": 0.0, "hops": [0.05, 0.45, 3]},
+        {"n": "nenek", "pos": [1.3, 5.4, 0], "h": 1.55, "expr": [[0.0, "neutral"], [0.4, "surprised"], [0.62, "annoyed"]], "pop": 0.1}
+      ],
+      "shots": [{"a": 0, "b": 1, "from": [0.2, 0.4, 1.3], "to": [0.4, 3.0, 1.15], "look_from": [0.2, 6.0, 1.0], "look_to": [0.3, 5.3, 1.05], "handheld": 0.004}],
+      "teks": [{"a": 0.02, "b": 0.6, "isi": "BERSIUL MALAM = DIPANGGIL HANTU?", "gaya": "hook"}, {"a": 0.64, "b": 0.98, "isi": "Alasan aslinya bukan itu...", "gaya": "judul"}],
+      "sfx": [[0.0, "pop"], [0.1, "pop"], [0.42, "tring"], [0.62, "whoosh"]],
+      "transisi": "dissolve"
+    },
+    {
+      "id": 2, "jenis": "world", "env": "village_night", "lens": 28,
+      "narasi": "Malam itu, Raka bersiul santai di halaman. Nenek langsung menegur. Jangan! Pamali!",
+      "props": [
+        {"s": "rumah", "pos": [0.0, 13.0, 0], "h": 4.2, "light": 5.0, "lp": [0.0, 12.0, 1.4]},
+        {"s": "pohon", "pos": [-4.5, 11.0, 0], "h": 6.0},
+        {"s": "pohon", "pos": [5.2, 15.0, 0], "h": 6.5},
+        {"s": "pagar", "pos": [-5.0, 8.5, 0], "h": 1.1, "count": 9, "step": 1.1},
+        {"s": "dipan", "pos": [0.6, 7.4, 0], "h": 0.9},
+        {"s": "pelita", "pos": [0.6, 7.4, 0.55], "h": 0.4, "light": 3.2}
+      ],
+      "chars": [
+        {"n": "raka", "pos": [-0.8, 5.2, 0], "h": 1.15, "talk": [[0.0, 0.5]], "expr": [[0.0, "smile"], [0.62, "scared"]], "pop": 0.0, "hops": [0.05, 0.5, 3]},
+        {"n": "nenek", "pos": [1.6, 6.0, 0], "h": 1.55, "talk": [[0.7, 1.0]], "expr": [[0.0, "neutral"], [0.55, "surprised"], [0.72, "annoyed"]], "pop": 0.5, "shake": [0.7, 0.9, 0.05]}
+      ],
+      "shots": [
+        {"a": 0.0, "b": 0.55, "from": [-0.2, 0.2, 1.3], "to": [0.2, 2.4, 1.2], "look_from": [-0.5, 5.2, 0.9], "look_to": [-0.6, 5.2, 0.9], "handheld": 0.004},
+        {"a": 0.55, "b": 1.0, "from": [0.2, 2.4, 1.2], "to": [0.8, 2.8, 1.25], "look_from": [-0.6, 5.2, 0.9], "look_to": [1.4, 5.8, 1.0], "handheld": 0.008}
+      ],
+      "teks": [{"a": 0.02, "b": 0.5, "isi": "♪ siul siul ♪", "gaya": "judul"}, {"a": 0.64, "b": 0.98, "isi": "PAMALI!", "gaya": "seru"}],
+      "sfx": [[0.0, "pop"], [0.5, "pop"], [0.55, "tring"], [0.65, "pop"]],
+      "transisi": "push"
+    },
+    {
+      "id": 3, "jenis": "world", "env": "village_night", "lens": 30,
+      "narasi": "Raka heran. Kan cuma siulan? Nenek tersenyum, lalu mengajaknya duduk dan bercerita.",
+      "props": [
+        {"s": "rumah", "pos": [0.0, 13.0, 0], "h": 4.2, "light": 5.0, "lp": [0.0, 12.0, 1.4]},
+        {"s": "pohon", "pos": [-4.5, 11.0, 0], "h": 6.0},
+        {"s": "pohon", "pos": [5.2, 15.0, 0], "h": 6.5},
+        {"s": "pagar", "pos": [-5.0, 8.5, 0], "h": 1.1, "count": 9, "step": 1.1},
+        {"s": "dipan", "pos": [0.6, 7.4, 0], "h": 0.9},
+        {"s": "pelita", "pos": [0.6, 7.4, 0.55], "h": 0.4, "light": 3.2}
+      ],
+      "chars": [
+        {"n": "raka", "pos": [-0.8, 5.2, 0], "h": 1.15, "talk": [[0.1, 0.45]], "expr": [[0.0, "annoyed"], [0.5, "neutral"]]},
+        {"n": "nenek", "pos": [1.5, 5.9, 0], "h": 1.55, "talk": [[0.55, 1.0]], "expr": [[0.0, "neutral"], [0.5, "smile"]], "moves": [[0.6, 1.0, [0.5, 5.6, 0]]]}
+      ],
+      "bubble": [{"a": 0.12, "b": 0.45, "s": "tanya", "pos": [-0.8, 5.2, 1.55], "h": 0.5}],
+      "shots": [
+        {"a": 0.0, "b": 0.5, "from": [1.4, 1.2, 1.3], "to": [0.4, 2.6, 1.2], "look_from": [-0.8, 5.2, 1.0], "look_to": [-0.8, 5.2, 1.0], "handheld": 0.006},
+        {"a": 0.5, "b": 1.0, "from": [0.4, 2.6, 1.2], "to": [-0.4, 2.8, 1.2], "look_from": [-0.8, 5.2, 1.0], "look_to": [1.0, 5.7, 1.1]}
+      ],
+      "teks": [{"a": 0.12, "b": 0.45, "isi": "Kan cuma siulan?", "gaya": "judul"}],
+      "sfx": [[0.12, "tring"], [0.5, "chime"]],
+      "transisi": "iris"
+    },
+    {
+      "id": 4, "jenis": "world", "env": "village_night", "lens": 28, "sepia": 0.3,
+      "narasi": "Kalau malam, kampung jauh lebih sunyi. Suara sekecil apa pun jadi terdengar jelas.",
+      "props": [
+        {"s": "rumah", "pos": [0.0, 13.0, 0], "h": 4.2, "light": 5.0, "lp": [0.0, 12.0, 1.4]},
+        {"s": "rumah", "pos": [-7.5, 18.0, 0], "h": 4.0, "light": 4.0, "lp": [-7.5, 17.0, 1.4]},
+        {"s": "pohon", "pos": [-4.5, 11.0, 0], "h": 6.0},
+        {"s": "pohon", "pos": [5.2, 15.0, 0], "h": 6.5},
+        {"s": "pagar", "pos": [-5.0, 8.5, 0], "h": 1.1, "count": 9, "step": 1.1},
+        {"s": "pelita", "pos": [0.5, 7.0, 0.0], "h": 0.4, "light": 3.0}
+      ],
+      "chars": [
+        {"n": "raka", "pos": [-0.3, 5.6, 0], "h": 1.15, "expr": [[0.0, "neutral"]]}
+      ],
+      "shots": [{"a": 0, "b": 1, "from": [0.0, 3.2, 1.2], "to": [0.0, -1.5, 2.0], "look_from": [0.0, 7.0, 0.9], "look_to": [0.0, 9.0, 1.2], "handheld": 0.004}],
+      "teks": [{"a": 0.05, "b": 0.5, "isi": "Malam jauh lebih sunyi", "gaya": "judul"}, {"a": 0.52, "b": 0.98, "isi": "Suara kecil pun terdengar jelas", "gaya": "judul"}],
+      "sfx": [[0.0, "whoosh"], [0.3, "cricket"]],
+      "transisi": "push"
+    },
+    {
+      "id": 5, "jenis": "cards", "bg": "#14213d", "bg2": "#3a2147",
+      "narasi": "Udara dingin dekat tanah juga memantulkan suara ke bawah. Siulanmu bisa sampai ke rumah tetangga.",
+      "layers": [
+        {"s": "rumah", "x": 0.2, "y": 0.5, "w": 0.36, "a": 0.03, "anim": "slide_left", "z": 0.8},
+        {"s": "rumah", "x": 0.82, "y": 0.5, "w": 0.34, "a": 0.08, "anim": "slide_right", "z": 0.8},
+        {"s": "pohon", "x": 0.52, "y": 0.52, "w": 0.17, "a": 0.15, "anim": "pop", "z": 0.5},
+        {"s": "raka_talk", "x": 0.2, "y": 0.84, "w": 0.15, "a": 0.2, "anim": "pop", "z": 1.1},
+        {"s": "seru", "x": 0.4, "y": 0.46, "w": 0.09, "a": 0.4, "anim": "pop", "z": 1.2},
+        {"s": "seru", "x": 0.5, "y": 0.42, "w": 0.12, "a": 0.52, "anim": "pop", "z": 1.2},
+        {"s": "seru", "x": 0.62, "y": 0.38, "w": 0.15, "a": 0.64, "anim": "pop", "z": 1.2},
+        {"s": "tanya", "x": 0.84, "y": 0.36, "w": 0.12, "a": 0.8, "anim": "pop", "z": 1.3}
+      ],
+      "cam2d": {"zoom_from": 1.0, "zoom_to": 1.12, "pan_from": [0, 0], "pan_to": [-0.02, 0.0]},
+      "teks": [{"a": 0.05, "b": 0.5, "isi": "Udara dingin memantulkan suara", "gaya": "judul"}, {"a": 0.55, "b": 0.98, "isi": "Sampai ke tetangga!", "gaya": "seru"}],
+      "sfx": [[0.08, "whoosh"], [0.4, "pop"], [0.52, "pop"], [0.64, "pop"], [0.8, "tring"]],
+      "transisi": "dissolve"
+    },
+    {
+      "id": 6, "jenis": "world", "env": "room_night", "lens": 30,
+      "narasi": "Dulu dinding rumah dari anyaman bambu. Tetangga yang sudah tidur pun gampang terbangun.",
+      "props": [
+        {"s": "meja", "pos": [0.1, 6.0, 0], "h": 0.6},
+        {"s": "pelita", "pos": [0.1, 6.0, 0.6], "h": 0.42, "light": 3.4},
+        {"s": "dipan", "pos": [-2.6, 7.6, 0], "h": 0.9}
+      ],
+      "chars": [
+        {"n": "nenek", "pos": [1.0, 5.4, 0], "h": 1.55, "expr": [[0.0, "neutral"], [0.5, "surprised"], [0.7, "annoyed"]], "shake": [0.5, 0.7, 0.04], "pop": 0.0},
+        {"n": "raka", "pos": [-1.2, 5.0, 0], "h": 1.15, "expr": [[0.0, "neutral"], [0.55, "scared"]]}
+      ],
+      "bubble": [{"a": 0.5, "b": 0.98, "s": "seru", "pos": [1.0, 5.4, 1.85], "h": 0.5}],
+      "shots": [{"a": 0, "b": 1, "from": [-0.4, 0.8, 1.3], "to": [0.5, 3.0, 1.2], "look_from": [-1.0, 5.2, 1.0], "look_to": [0.9, 5.4, 1.1], "handheld": 0.005}],
+      "teks": [{"a": 0.05, "b": 0.5, "isi": "Dinding anyaman bambu", "gaya": "judul"}, {"a": 0.52, "b": 0.98, "isi": "Tetangga jadi terbangun", "gaya": "judul"}],
+      "sfx": [[0.0, "pop"], [0.5, "tring"], [0.52, "pop"]],
+      "transisi": "iris"
+    },
+    {
+      "id": 7, "jenis": "cards", "bg": "#1f3a2a", "bg2": "#0f1f18",
+      "narasi": "Ada juga yang percaya siulan memanggil ular. Padahal itu mitos. Ular tidak terpanggil oleh siulan.",
+      "layers": [
+        {"s": "pohon", "x": 0.8, "y": 0.5, "w": 0.4, "a": 0.02, "anim": "slide_right", "z": 0.6},
+        {"s": "raka_talk", "x": 0.26, "y": 0.86, "w": 0.24, "a": 0.05, "anim": "slide_left", "z": 1.0},
+        {"s": "tanya", "x": 0.22, "y": 0.38, "w": 0.16, "a": 0.18, "anim": "pop", "z": 1.2},
+        {"s": "silang", "x": 0.5, "y": 0.46, "w": 0.4, "a": 0.55, "anim": "pop", "z": 1.3}
+      ],
+      "cam2d": {"zoom_from": 1.0, "zoom_to": 1.15, "pan_from": [0, 0], "pan_to": [0.02, 0.0]},
+      "teks": [{"a": 0.05, "b": 0.5, "isi": "Siulan memanggil ular?", "gaya": "judul"}, {"a": 0.55, "b": 0.98, "isi": "MITOS!", "gaya": "seru"}, {"a": 0.7, "b": 0.98, "isi": "Tidak ada dasar ilmiahnya", "gaya": "kecil"}],
+      "sfx": [[0.05, "whoosh"], [0.18, "tring"], [0.55, "pop"], [0.58, "thud"]],
+      "transisi": "dissolve"
+    },
+    {
+      "id": 8, "jenis": "world", "env": "room_night", "lens": 30,
+      "narasi": "Jadi pamali ini bukan soal hantu. Itu cara orang tua dulu menjaga ketenangan malam.",
+      "props": [
+        {"s": "meja", "pos": [0.1, 6.0, 0], "h": 0.6},
+        {"s": "pelita", "pos": [0.1, 6.0, 0.6], "h": 0.42, "light": 3.4},
+        {"s": "dipan", "pos": [-2.6, 7.6, 0], "h": 0.9}
+      ],
+      "chars": [
+        {"n": "raka", "pos": [-0.9, 4.9, 0], "h": 1.15, "expr": [[0.0, "neutral"], [0.55, "smile"]], "hops": [0.55, 0.8, 2]},
+        {"n": "nenek", "pos": [1.0, 5.2, 0], "h": 1.55, "talk": "all", "expr": [[0.0, "smile"]], "moves": [[0.4, 0.8, [0.0, 5.0, 0]]]}
+      ],
+      "shots": [{"a": 0, "b": 1, "from": [1.8, 1.0, 1.3], "to": [-0.2, 2.6, 1.2], "look_from": [1.0, 5.2, 1.0], "look_to": [-0.1, 5.0, 1.0], "handheld": 0.004}],
+      "teks": [{"a": 0.05, "b": 0.45, "isi": "Bukan soal hantu", "gaya": "judul"}, {"a": 0.48, "b": 0.98, "isi": "Penjelasan yang diduga (kearifan lokal)", "gaya": "kecil"}],
+      "sfx": [[0.0, "chime"], [0.55, "pop"]],
+      "transisi": "dissolve"
+    },
+    {
+      "id": 9, "jenis": "world", "env": "room_day", "lens": 28,
+      "narasi": "Sekarang boleh bersiul, asal tahu waktu. Pamali apa lagi yang kamu tahu? Tulis di komentar!",
+      "props": [
+        {"s": "meja", "pos": [0.1, 6.0, 0], "h": 0.6},
+        {"s": "lampu_led", "pos": [0.1, 6.0, 0.6], "h": 0.42, "light": 0},
+        {"s": "dipan", "pos": [-2.6, 7.6, 0], "h": 0.9}
+      ],
+      "chars": [
+        {"n": "raka", "pos": [-1.0, 4.9, 0], "h": 1.15, "talk": [[0.4, 1.0]], "expr": [[0.0, "smile"]], "hops": [0.0, 0.3, 2]},
+        {"n": "nenek", "pos": [1.2, 5.3, 0], "h": 1.55, "expr": [[0.0, "smile"]]}
+      ],
+      "bubble": [{"a": 0.4, "b": 1.0, "s": "tanya", "pos": [-1.0, 4.9, 1.6], "h": 0.5}],
+      "shots": [{"a": 0, "b": 1, "from": [0.0, -0.4, 1.4], "to": [0.1, 2.4, 1.2], "look_from": [0.1, 5.2, 1.0], "look_to": [0.1, 5.2, 1.0], "handheld": 0.003}],
+      "teks": [{"a": 0.05, "b": 0.38, "isi": "Boleh bersiul, tahu waktu ya", "gaya": "judul"}, {"a": 0.45, "b": 1.0, "isi": "Pamali apa lagi yang kamu tahu? Komen!", "gaya": "hook"}],
+      "sfx": [[0.0, "chime"], [0.4, "tring"], [0.92, "chime"]],
+      "transisi": "none"
+    }
+  ]
+}
