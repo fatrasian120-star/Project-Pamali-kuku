@@ -128,16 +128,35 @@ def char_state(c, un, t):
 
 
 # ======================================================================= adegan dunia
+def blend_env(e1, e2, k):
+    out = {}
+    for key, v in e1.items():
+        v2 = e2.get(key, v)
+        if isinstance(v, tuple):
+            out[key] = tuple(int(round(a + (b - a) * k)) for a, b in zip(v, v2))
+        elif isinstance(v, bool):
+            out[key] = v2 if k > 0.5 else v
+        elif isinstance(v, (int, float)):
+            out[key] = v + (v2 - v) * k
+        else:
+            out[key] = v
+    return out
+
+
 def render_world(sc, un, t):
     W, H = G["W"], G["H"]
     w = G["world"]
     e = ENV[sc["env"]]
     cam = make_cam(sc, un, t, W, H)
-    key = ("sky", sc["env"])
-    if key not in G["cache"]:
-        G["cache"][key] = w.sky(e)
-    im = G["cache"][key].copy()
-    if sc["env"] == "village_night":
+    if sc.get("env_to"):  # peralihan lingkungan, mis. senja -> malam
+        e = blend_env(e, ENV[sc["env_to"]], ease(un))
+        im = w.sky(e)
+    else:
+        key = ("sky", sc["env"])
+        if key not in G["cache"]:
+            G["cache"][key] = w.sky(e)
+        im = G["cache"][key].copy()
+    if sc["env"].startswith("village"):
         w.village(im, cam, e, t)
     else:
         w.room(im, cam, e, t)

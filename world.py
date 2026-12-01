@@ -74,7 +74,11 @@ ENV = {
     "room_day": dict(floor=(196, 150, 100), floor2=(180, 134, 88), wall=(238, 214, 170), wall2=(226, 200, 156),
                      sky=(150, 205, 245), dark=0.0, tint=(255, 255, 255), glow=(255, 255, 220), moon=False),
     "village_night": dict(floor=(40, 52, 40), floor2=(34, 46, 36), wall=(0, 0, 0), wall2=(0, 0, 0),
-                          sky=(10, 14, 38), dark=0.82, tint=(10, 14, 40), glow=(255, 175, 80), moon=True),
+                          sky=(10, 14, 38), sky_bot=(12, 18, 48), dark=0.82, tint=(10, 14, 40), glow=(255, 175, 80),
+                          moon=True, star_a=1.0, sun_a=0.0),
+    "village_dusk": dict(floor=(92, 74, 54), floor2=(80, 64, 46), wall=(0, 0, 0), wall2=(0, 0, 0),
+                         sky=(78, 64, 140), sky_bot=(255, 154, 92), dark=0.22, tint=(185, 135, 150), glow=(255, 205, 130),
+                         moon=False, star_a=0.0, sun_a=1.0),
 }
 ROOM = dict(x0=-4.6, x1=4.6, y0=-6.0, y1=9.0, h=3.6)
 
@@ -95,6 +99,8 @@ class World:
         top, bot = np.array(e["sky"], float), np.array(e["sky"], float) * (1.25 if e["moon"] else 0.9)
         if not e["moon"]:
             bot = np.array([205, 232, 250], float)
+        if e.get("sky_bot") is not None:
+            bot = np.array(e["sky_bot"], float)
         col = (top[None, :] + (bot - top)[None, :] * np.linspace(0, 1, s.H)[:, None]).astype(np.uint8)
         return Image.fromarray(np.repeat(col[:, None, :], s.W, 1))
 
@@ -155,17 +161,25 @@ class World:
     def village(s, im, cam, e, t):
         d = ImageDraw.Draw(im)
         # bintang
-        for sx, sy, sz in s._stars:
+        star_a = e.get("star_a", 1.0)
+        for sx, sy, sz in (s._stars if star_a > 0.03 else []):
             tw = 0.6 + 0.4 * math.sin(t * 2 + sz * 20)
-            c = int(120 + 120 * tw)
-            d.ellipse([sx * s.W, sy * s.H * 0.4, sx * s.W + 3, sy * s.H * 0.4 + 3], fill=(c, c, c - 10))
+            c = int((120 + 120 * tw) * min(star_a, 1.0))
+            d.ellipse([sx * s.W, sy * s.H * 0.4, sx * s.W + 3, sy * s.H * 0.4 + 3], fill=(c, c, max(c - 10, 0)))
         hd = np.array([cam.fw[0], cam.fw[1], 0.0])
         hd /= max(np.linalg.norm(hd), 1e-6)
+        sa = e.get("sun_a", 0.0)
+        if sa > 0.02:  # matahari terbenam: turun ke garis horizon lalu tertutup tanah
+            sxp, syp, szp = cam.project([cam.C + hd * 80 + np.array([-8, 0, -3 + 9 * sa])])
+            if szp[0] > 1:
+                r = 46 * s.W / 720
+                d.ellipse([sxp[0] - r * 1.9, syp[0] - r * 1.9, sxp[0] + r * 1.9, syp[0] + r * 1.9], fill=(255, 175, 115))
+                d.ellipse([sxp[0] - r, syp[0] - r, sxp[0] + r, syp[0] + r], fill=(255, 228, 160))
         _, hy, _ = cam.project([cam.C + hd * 400 + np.array([0, 0, -cam.C[2]])])
         hy = int(min(max(hy[0], 0), s.H))
         d.rectangle([0, hy, s.W, s.H], fill=e["floor"])
         mx, my, mz = cam.project([cam.C + hd * 60 + np.array([6, 0, 22])])
-        if mz[0] > 1:
+        if e["moon"] and mz[0] > 1:
             d.ellipse([mx[0] - 34, my[0] - 34, mx[0] + 34, my[0] + 34], fill=(250, 245, 210))
         g = np.random.default_rng(11)
         pts = np.stack([g.uniform(-14, 14, 600), g.uniform(-2, 30, 600), np.zeros(600)], 1)
