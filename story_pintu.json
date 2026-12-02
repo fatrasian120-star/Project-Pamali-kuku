@@ -24,7 +24,7 @@
       ],
       "shots": [{"a": 0, "b": 1, "from": [-0.6, 0.6, 1.3], "to": [-1.2, 3.4, 1.1], "look_from": [-1.6, 7.5, 0.9], "look_to": [-1.8, 7.0, 0.9], "handheld": 0.004}],
       "teks": [{"a": 0.02, "b": 0.6, "isi": "DUDUK DI DEPAN PINTU = JODOH SUSAH?", "gaya": "hook"}, {"a": 0.64, "b": 0.98, "isi": "Alasan aslinya bukan itu...", "gaya": "judul"}],
-      "sfx": [[0.0, "pop"], [0.1, "pop"], [0.42, "tring"], [0.62, "whoosh"]],
+      "sfx": [[0.0, "pop"], [0.1, "pop"], [0.0, "api"], [0.15, "derit"], [0.42, "tanya"], [0.64, "whoosh"]],
       "transisi": "dissolve"
     },
     {
@@ -45,7 +45,7 @@
         {"a": 0.5, "b": 1.0, "from": [-2.2, 4.6, 0.9], "to": [-1.5, 3.6, 1.2], "look_from": [-3.0, 7.7, 0.6], "look_to": [-0.6, 6.2, 1.0], "handheld": 0.009}
       ],
       "teks": [{"a": 0.65, "b": 0.98, "isi": "PAMALI!", "gaya": "seru"}],
-      "sfx": [[0.05, "pop"], [0.4, "whoosh"], [0.55, "tring"], [0.65, "pop"]],
+      "sfx": [[0.05, "pop"], [0.25, "plop"], [0.35, "langkah"], [0.55, "kaget"], [0.68, "gema"]],
       "transisi": "push"
     },
     {
@@ -67,7 +67,7 @@
         {"a": 0.5, "b": 1.0, "from": [-1.0, 4.4, 1.1], "to": [-1.6, 4.0, 1.2], "look_from": [-3.0, 7.7, 0.8], "look_to": [-0.8, 6.4, 1.1]}
       ],
       "teks": [{"a": 0.12, "b": 0.45, "isi": "Kan cuma duduk?", "gaya": "judul"}],
-      "sfx": [[0.12, "tring"], [0.5, "chime"]],
+      "sfx": [[0.12, "tanya"], [0.5, "chime"]],
       "transisi": "iris"
     },
     {
@@ -85,7 +85,7 @@
       ],
       "shots": [{"a": 0, "b": 1, "from": [0.6, 1.0, 1.4], "to": [-1.2, 3.8, 1.2], "look_from": [-1.0, 6.5, 1.0], "look_to": [-2.6, 7.6, 1.1], "handheld": 0.004}],
       "teks": [{"a": 0.05, "b": 0.5, "isi": "Pintu = jalan semua orang", "gaya": "judul"}, {"a": 0.52, "b": 0.98, "isi": "Ada yang bawa barang berat", "gaya": "judul"}],
-      "sfx": [[0.0, "whoosh"], [0.2, "pop"], [0.55, "chime"]],
+      "sfx": [[0.0, "whoosh"], [0.2, "derit"], [0.5, "langkah"], [0.62, "thud"]],
       "transisi": "push"
     },
     {
@@ -103,7 +103,7 @@
       "bubble": [{"a": 0.58, "b": 0.98, "s": "seru", "pos": [-3.0, 7.9, 1.25], "h": 0.5}],
       "shots": [{"a": 0, "b": 1, "from": [-1.0, 3.6, 1.1], "to": [-2.3, 5.6, 1.0], "look_from": [-3.0, 8.0, 0.9], "look_to": [-3.0, 8.0, 0.9], "handheld": 0.006}],
       "teks": [{"a": 0.05, "b": 0.5, "isi": "Pintu dibuka tiba-tiba...", "gaya": "judul"}, {"a": 0.58, "b": 0.98, "isi": "BRUK!", "gaya": "seru"}],
-      "sfx": [[0.0, "whoosh"], [0.5, "tring"], [0.57, "thud"], [0.6, "pop"]],
+      "sfx": [[0.0, "langkah"], [0.42, "whoosh"], [0.56, "bruk"], [0.62, "kaget"]],
       "transisi": "dissolve"
     },
     {
@@ -117,7 +117,7 @@
       ],
       "cam2d": {"zoom_from": 1.0, "zoom_to": 1.12, "pan_from": [0, 0], "pan_to": [-0.02, 0.0]},
       "teks": [{"a": 0.05, "b": 0.5, "isi": "Malam gelap = mudah tersandung", "gaya": "judul"}, {"a": 0.55, "b": 0.98, "isi": "Tertabrak / terinjak!", "gaya": "seru"}],
-      "sfx": [[0.02, "pop"], [0.4, "pop"], [0.55, "tring"], [0.75, "thud"]],
+      "sfx": [[0.02, "pop"], [0.15, "langkah"], [0.4, "pop"], [0.55, "kaget"], [0.7, "bruk"]],
       "transisi": "dissolve"
     },
     {
@@ -130,7 +130,7 @@
       ],
       "cam2d": {"zoom_from": 1.0, "zoom_to": 1.12, "pan_from": [0, 0], "pan_to": [0.02, 0.0]},
       "teks": [{"a": 0.05, "b": 0.5, "isi": "Jalan terhalang = kiasan", "gaya": "judul"}, {"a": 0.55, "b": 0.98, "isi": "Hanya kiasan, bukan fakta", "gaya": "kecil"}],
-      "sfx": [[0.02, "pop"], [0.12, "whoosh"], [0.55, "pop"]],
+      "sfx": [[0.02, "pop"], [0.12, "whoosh"], [0.55, "salah"], [0.6, "pop"]],
       "transisi": "iris"
     },
     {
@@ -166,7 +166,7 @@
       "bubble": [{"a": 0.4, "b": 1.0, "s": "tanya", "pos": [-1.0, 5.2, 1.6], "h": 0.5}],
       "shots": [{"a": 0, "b": 1, "from": [-0.2, -0.4, 1.4], "to": [-0.1, 2.4, 1.2], "look_from": [-0.2, 5.4, 1.0], "look_to": [-0.2, 5.4, 1.0], "handheld": 0.003}],
       "teks": [{"a": 0.05, "b": 0.38, "isi": "Jangan halangi pintu ya", "gaya": "judul"}, {"a": 0.45, "b": 1.0, "isi": "Pamali apa lagi yang kamu tahu? Komen!", "gaya": "hook"}],
-      "sfx": [[0.0, "chime"], [0.4, "tring"], [0.92, "chime"]],
+      "sfx": [[0.0, "chime"], [0.2, "ketuk"], [0.55, "tanya"], [0.92, "chime"]],
       "transisi": "none"
     }
   ]

@@ -112,6 +112,8 @@ def char(kind, expr):
         elif expr == "scared":
             p.ell([x - 15, ey - 20, x + 15, ey + 20], (255, 255, 255, 255), 5)
             p.ell([x - 4 * sx, ey - 5, x + 5 - 4 * sx, ey + 6], INK)
+        elif expr == "bisul":
+            p.line([(x - 20, ey), (x + 20, ey)], 6)
         elif expr == "annoyed":
             p.line([(x - 20, ey), (x + 20, ey)], 6)
             p.line([(x - 22 * sx * -1, ey - 28 + (10 if sx > 0 else 0)), (x + 22 * sx * -1, ey - 18 - (10 if sx > 0 else 0))], 6)
@@ -127,6 +129,11 @@ def char(kind, expr):
     elif expr == "scared":
         p.line([(cx - 30, my + 10), (cx - 15, my), (cx, my + 10), (cx + 15, my), (cx + 30, my + 10)], 5)
         p.ell([cx + 92, 110, cx + 110, 146], (150, 210, 255, 255), 3)
+    elif expr == "bisul":
+        p.arc([cx - 30, my - 2, cx + 30, my + 40], 200, 340, 6)
+        p.ell([cx + 62, 212, cx + 100, 250], (225, 80, 70, 255), 4)
+        p.ell([cx + 73, 223, cx + 89, 239], (255, 225, 140, 255))
+        p.ell([cx - 112, 112, cx - 94, 148], (150, 210, 255, 255), 3)
     elif expr == "annoyed":
         p.line([(cx - 28, my + 8), (cx + 28, my - 4)], 6)
     else:
@@ -333,7 +340,38 @@ def nasi():
     return p.done()
 
 
+def bantal():
+    p = Pen(400, 200)
+    p.rect([10, 34, 390, 172], (200, 225, 250, 255), 6, 52)
+    for x in (70, 130, 190, 250, 310):
+        p.line([(x, 52), (x - 24, 154)], 5, (225, 240, 255, 255))
+    for i in range(14):
+        x = 40 + i * 24
+        p.line([(x, 46), (x + 10, 46)], 3, (110, 150, 200, 255))
+        p.line([(x, 160), (x + 10, 160)], 3, (110, 150, 200, 255))
+    p.ell([188, 90, 212, 114], (120, 160, 210, 255), 3)
+    return p.done()
+
+
+def kuman():
+    p = Pen(160, 160)
+    for k in range(10):
+        a = k * 2 * math.pi / 10
+        x, y = 80 + 52 * math.cos(a), 80 + 52 * math.sin(a)
+        p.line([(80 + 34 * math.cos(a), 80 + 34 * math.sin(a)), (x, y)], 6)
+        p.ell([x - 8, y - 8, x + 8, y + 8], (95, 170, 70, 255), 4)
+    p.ell([26, 26, 134, 134], (125, 205, 95, 255), 5)
+    for dx in (-24, 24):
+        p.ell([80 + dx - 14, 58, 80 + dx + 14, 90], (255, 255, 255, 255), 4)
+        p.ell([80 + dx - 5 * (1 if dx < 0 else -1) - 5, 68, 80 + dx - 5 * (1 if dx < 0 else -1) + 5, 82], INK)
+    p.line([(48, 52), (68, 60)], 5)
+    p.line([(112, 52), (92, 60)], 5)
+    p.line([(56, 108), (68, 98), (80, 108), (92, 98), (104, 108)], 5)
+    return p.done()
+
+
 BUILD = {
+    "bantal": bantal, "bantal_neutral": bantal, "kuman": kuman, "kuman_neutral": kuman,
     "pelita": pelita, "lampu_led": lampu_led, "meja": meja, "dipan": dipan,
     "gunting_kuku": gunting_kuku, "pisau": pisau, "tangan": tangan, "plester": plester,
     "kuku": kuku, "rumah": rumah, "pohon": pohon, "pagar": pagar,
@@ -349,7 +387,7 @@ BUILD = {
     "seru": lambda: badge("seru"), "tanya": lambda: badge("tanya"),
 }
 for _k in ("nenek", "raka", "rakasit"):
-    for _e in ("neutral", "talk", "smile", "annoyed", "surprised", "scared"):
+    for _e in ("neutral", "talk", "smile", "annoyed", "surprised", "scared", "bisul"):
         BUILD[f"{_k}_{_e}"] = (lambda k=_k, e=_e: char(k, e))
 
 

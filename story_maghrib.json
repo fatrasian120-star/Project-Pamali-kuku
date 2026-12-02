@@ -24,7 +24,7 @@
       ],
       "shots": [{"a": 0, "b": 1, "from": [0.0, 0.2, 1.4], "to": [0.3, 2.8, 1.25], "look_from": [0.0, 7.0, 1.2], "look_to": [0.4, 6.0, 1.1], "handheld": 0.004}],
       "teks": [{"a": 0.02, "b": 0.6, "isi": "KELUAR SAAT MAGHRIB = DICULIK HANTU?", "gaya": "hook"}, {"a": 0.64, "b": 0.98, "isi": "Alasan aslinya bukan itu...", "gaya": "judul"}],
-      "sfx": [[0.0, "pop"], [0.15, "pop"], [0.42, "tring"], [0.62, "whoosh"]],
+      "sfx": [[0.0, "angin"], [0.0, "pop"], [0.15, "pop"], [0.45, "kaget"], [0.66, "tanya"]],
       "transisi": "dissolve"
     },
     {
@@ -45,7 +45,7 @@
         {"a": 0.55, "b": 1.0, "from": [-0.2, 2.6, 1.15], "to": [0.8, 3.0, 1.3], "look_from": [-0.8, 5.2, 0.9], "look_to": [1.6, 6.3, 1.0], "handheld": 0.009}
       ],
       "teks": [{"a": 0.3, "b": 0.58, "isi": "Langit mulai jingga", "gaya": "judul"}, {"a": 0.7, "b": 0.98, "isi": "PAMALI!", "gaya": "seru"}],
-      "sfx": [[0.05, "pop"], [0.3, "chime"], [0.58, "tring"], [0.7, "pop"]],
+      "sfx": [[0.05, "pop"], [0.12, "plop"], [0.22, "plop"], [0.3, "chime"], [0.58, "kaget"], [0.7, "gema"]],
       "transisi": "push"
     },
     {
@@ -68,7 +68,7 @@
         {"a": 0.5, "b": 1.0, "from": [0.4, 2.6, 1.2], "to": [-0.4, 2.8, 1.2], "look_from": [-0.8, 5.2, 1.0], "look_to": [1.0, 6.3, 1.1]}
       ],
       "teks": [{"a": 0.12, "b": 0.45, "isi": "Kan cuma main sebentar?", "gaya": "judul"}],
-      "sfx": [[0.12, "tring"], [0.5, "chime"]],
+      "sfx": [[0.12, "tanya"], [0.5, "chime"]],
       "transisi": "iris"
     },
     {
@@ -86,7 +86,7 @@
       ],
       "shots": [{"a": 0, "b": 1, "from": [0.0, 2.4, 1.2], "to": [0.0, -0.6, 1.7], "look_from": [0.0, 7.0, 1.0], "look_to": [0.0, 9.0, 1.3], "handheld": 0.004}],
       "teks": [{"a": 0.05, "b": 0.5, "isi": "Cahaya cepat hilang", "gaya": "judul"}, {"a": 0.55, "b": 0.98, "isi": "Terang jadi gelap, cepat!", "gaya": "judul"}],
-      "sfx": [[0.0, "whoosh"], [0.3, "chime"], [0.6, "cricket"]],
+      "sfx": [[0.0, "whoosh"], [0.3, "angin"], [0.6, "cricket"]],
       "transisi": "push"
     },
     {
@@ -100,7 +100,7 @@
       ],
       "cam2d": {"zoom_from": 1.0, "zoom_to": 1.12, "pan_from": [0, 0], "pan_to": [-0.02, 0.0]},
       "teks": [{"a": 0.05, "b": 0.5, "isi": "Senja = sulit melihat jelas", "gaya": "judul"}, {"a": 0.55, "b": 0.98, "isi": "Mudah tersandung!", "gaya": "seru"}],
-      "sfx": [[0.02, "whoosh"], [0.2, "tring"], [0.4, "pop"], [0.6, "pop"]],
+      "sfx": [[0.02, "cricket"], [0.2, "tanya"], [0.4, "pop"], [0.6, "thud"]],
       "transisi": "dissolve"
     },
     {
@@ -115,7 +115,7 @@
       ],
       "cam2d": {"zoom_from": 1.0, "zoom_to": 1.1, "pan_from": [0, 0], "pan_to": [0.02, 0.0]},
       "teks": [{"a": 0.05, "b": 0.55, "isi": "Nyamuk aktif saat senja", "gaya": "judul"}, {"a": 0.6, "b": 0.98, "isi": "Digigit!", "gaya": "seru"}],
-      "sfx": [[0.03, "pop"], [0.3, "tring"], [0.45, "tring"], [0.6, "tring"], [0.78, "pop"]],
+      "sfx": [[0.0, "nyamuk"], [0.3, "plak"], [0.45, "plak"], [0.6, "plak"], [0.78, "pop"]],
       "transisi": "iris"
     },
     {
@@ -133,7 +133,7 @@
       "bubble": [{"a": 0.5, "b": 0.98, "s": "centang", "pos": [-0.9, 4.9, 1.5], "h": 0.45}],
       "shots": [{"a": 0, "b": 1, "from": [1.8, 1.0, 1.3], "to": [-0.2, 2.6, 1.2], "look_from": [1.0, 5.2, 1.0], "look_to": [-0.1, 5.0, 1.0], "handheld": 0.004}],
       "teks": [{"a": 0.05, "b": 0.5, "isi": "Maghrib = waktunya pulang", "gaya": "judul"}, {"a": 0.52, "b": 0.98, "isi": "Mandi & makan bersama", "gaya": "judul"}],
-      "sfx": [[0.0, "chime"], [0.5, "tring"]],
+      "sfx": [[0.0, "chime"], [0.25, "air"], [0.5, "ding"], [0.7, "kunyah"]],
       "transisi": "dissolve"
     },
     {
@@ -151,7 +151,7 @@
       ],
       "shots": [{"a": 0, "b": 1, "from": [0.0, 0.2, 1.4], "to": [0.0, 3.6, 1.3], "look_from": [0.0, 7.0, 1.0], "look_to": [0.0, 10.5, 1.1], "handheld": 0.004}],
       "teks": [{"a": 0.05, "b": 0.5, "isi": "Pulang sebelum gelap", "gaya": "judul"}, {"a": 0.52, "b": 0.98, "isi": "Penjelasan yang diduga (kearifan lokal)", "gaya": "kecil"}],
-      "sfx": [[0.0, "chime"], [0.25, "pop"], [0.5, "cricket"]],
+      "sfx": [[0.0, "chime"], [0.2, "langkah"], [0.5, "cricket"], [0.75, "langkah"]],
       "transisi": "dissolve"
     },
     {
@@ -169,7 +169,7 @@
       "bubble": [{"a": 0.5, "b": 1.0, "s": "tanya", "pos": [-1.0, 4.9, 1.6], "h": 0.5}],
       "shots": [{"a": 0, "b": 1, "from": [0.0, -0.4, 1.4], "to": [0.1, 2.4, 1.2], "look_from": [0.1, 5.2, 1.0], "look_to": [0.1, 5.2, 1.0], "handheld": 0.003}],
       "teks": [{"a": 0.05, "b": 0.45, "isi": "Pulang sebelum gelap tetap aman", "gaya": "judul"}, {"a": 0.52, "b": 1.0, "isi": "Pamali apa lagi yang kamu tahu? Komen!", "gaya": "hook"}],
-      "sfx": [[0.0, "chime"], [0.5, "tring"], [0.92, "chime"]],
+      "sfx": [[0.0, "chime"], [0.5, "tanya"], [0.92, "chime"]],
       "transisi": "none"
     }
   ]

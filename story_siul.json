@@ -23,7 +23,7 @@
       ],
       "shots": [{"a": 0, "b": 1, "from": [0.2, 0.4, 1.3], "to": [0.4, 3.0, 1.15], "look_from": [0.2, 6.0, 1.0], "look_to": [0.3, 5.3, 1.05], "handheld": 0.004}],
       "teks": [{"a": 0.02, "b": 0.6, "isi": "BERSIUL MALAM = DIPANGGIL HANTU?", "gaya": "hook"}, {"a": 0.64, "b": 0.98, "isi": "Alasan aslinya bukan itu...", "gaya": "judul"}],
-      "sfx": [[0.0, "pop"], [0.1, "pop"], [0.42, "tring"], [0.62, "whoosh"]],
+      "sfx": [[0.0, "pop"], [0.1, "pop"], [0.04, "siul"], [0.55, "kaget"], [0.66, "tanya"]],
       "transisi": "dissolve"
     },
     {
@@ -46,7 +46,7 @@
         {"a": 0.55, "b": 1.0, "from": [0.2, 2.4, 1.2], "to": [0.8, 2.8, 1.25], "look_from": [-0.6, 5.2, 0.9], "look_to": [1.4, 5.8, 1.0], "handheld": 0.008}
       ],
       "teks": [{"a": 0.02, "b": 0.5, "isi": "♪ siul siul ♪", "gaya": "judul"}, {"a": 0.64, "b": 0.98, "isi": "PAMALI!", "gaya": "seru"}],
-      "sfx": [[0.0, "pop"], [0.5, "pop"], [0.55, "tring"], [0.65, "pop"]],
+      "sfx": [[0.0, "cricket"], [0.03, "siul"], [0.5, "pop"], [0.55, "kaget"], [0.68, "gema"]],
       "transisi": "push"
     },
     {
@@ -70,7 +70,7 @@
         {"a": 0.5, "b": 1.0, "from": [0.4, 2.6, 1.2], "to": [-0.4, 2.8, 1.2], "look_from": [-0.8, 5.2, 1.0], "look_to": [1.0, 5.7, 1.1]}
       ],
       "teks": [{"a": 0.12, "b": 0.45, "isi": "Kan cuma siulan?", "gaya": "judul"}],
-      "sfx": [[0.12, "tring"], [0.5, "chime"]],
+      "sfx": [[0.12, "tanya"], [0.5, "chime"]],
       "transisi": "iris"
     },
     {
@@ -89,7 +89,7 @@
       ],
       "shots": [{"a": 0, "b": 1, "from": [0.0, 3.2, 1.2], "to": [0.0, -1.5, 2.0], "look_from": [0.0, 7.0, 0.9], "look_to": [0.0, 9.0, 1.2], "handheld": 0.004}],
       "teks": [{"a": 0.05, "b": 0.5, "isi": "Malam jauh lebih sunyi", "gaya": "judul"}, {"a": 0.52, "b": 0.98, "isi": "Suara kecil pun terdengar jelas", "gaya": "judul"}],
-      "sfx": [[0.0, "whoosh"], [0.3, "cricket"]],
+      "sfx": [[0.0, "angin"], [0.25, "cricket"], [0.7, "tik"]],
       "transisi": "push"
     },
     {
@@ -107,7 +107,7 @@
       ],
       "cam2d": {"zoom_from": 1.0, "zoom_to": 1.12, "pan_from": [0, 0], "pan_to": [-0.02, 0.0]},
       "teks": [{"a": 0.05, "b": 0.5, "isi": "Udara dingin memantulkan suara", "gaya": "judul"}, {"a": 0.55, "b": 0.98, "isi": "Sampai ke tetangga!", "gaya": "seru"}],
-      "sfx": [[0.08, "whoosh"], [0.4, "pop"], [0.52, "pop"], [0.64, "pop"], [0.8, "tring"]],
+      "sfx": [[0.08, "whoosh"], [0.2, "siul"], [0.45, "gema"], [0.62, "gema"], [0.82, "tanya"]],
       "transisi": "dissolve"
     },
     {
@@ -125,7 +125,7 @@
       "bubble": [{"a": 0.5, "b": 0.98, "s": "seru", "pos": [1.0, 5.4, 1.85], "h": 0.5}],
       "shots": [{"a": 0, "b": 1, "from": [-0.4, 0.8, 1.3], "to": [0.5, 3.0, 1.2], "look_from": [-1.0, 5.2, 1.0], "look_to": [0.9, 5.4, 1.1], "handheld": 0.005}],
       "teks": [{"a": 0.05, "b": 0.5, "isi": "Dinding anyaman bambu", "gaya": "judul"}, {"a": 0.52, "b": 0.98, "isi": "Tetangga jadi terbangun", "gaya": "judul"}],
-      "sfx": [[0.0, "pop"], [0.5, "tring"], [0.52, "pop"]],
+      "sfx": [[0.0, "dengkur"], [0.45, "kaget"], [0.52, "pop"], [0.7, "ketuk"]],
       "transisi": "iris"
     },
     {
@@ -139,7 +139,7 @@
       ],
       "cam2d": {"zoom_from": 1.0, "zoom_to": 1.15, "pan_from": [0, 0], "pan_to": [0.02, 0.0]},
       "teks": [{"a": 0.05, "b": 0.5, "isi": "Siulan memanggil ular?", "gaya": "judul"}, {"a": 0.55, "b": 0.98, "isi": "MITOS!", "gaya": "seru"}, {"a": 0.7, "b": 0.98, "isi": "Tidak ada dasar ilmiahnya", "gaya": "kecil"}],
-      "sfx": [[0.05, "whoosh"], [0.18, "tring"], [0.55, "pop"], [0.58, "thud"]],
+      "sfx": [[0.05, "whoosh"], [0.1, "siul"], [0.28, "tanya"], [0.58, "salah"]],
       "transisi": "dissolve"
     },
     {
@@ -174,7 +174,7 @@
       "bubble": [{"a": 0.4, "b": 1.0, "s": "tanya", "pos": [-1.0, 4.9, 1.6], "h": 0.5}],
       "shots": [{"a": 0, "b": 1, "from": [0.0, -0.4, 1.4], "to": [0.1, 2.4, 1.2], "look_from": [0.1, 5.2, 1.0], "look_to": [0.1, 5.2, 1.0], "handheld": 0.003}],
       "teks": [{"a": 0.05, "b": 0.38, "isi": "Boleh bersiul, tahu waktu ya", "gaya": "judul"}, {"a": 0.45, "b": 1.0, "isi": "Pamali apa lagi yang kamu tahu? Komen!", "gaya": "hook"}],
-      "sfx": [[0.0, "chime"], [0.4, "tring"], [0.92, "chime"]],
+      "sfx": [[0.0, "chime"], [0.12, "siul"], [0.5, "tanya"], [0.92, "chime"]],
       "transisi": "none"
     }
   ]
