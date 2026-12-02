@@ -353,6 +353,30 @@ def bantal():
     return p.done()
 
 
+def pelangi():
+    p = Pen(700, 380)
+    cols = [(235, 70, 70), (250, 140, 50), (250, 215, 60), (90, 190, 90), (70, 150, 230), (110, 90, 200)]
+    for i, c in enumerate(cols):
+        r = 330 - i * 26
+        p.arc([350 - r, 350 - r, 350 + r, 350 + r], 180, 360, 28, c + (255,))
+    return p.done()
+
+
+def awan():
+    p = Pen(300, 170)
+    for b in ([20, 70, 130, 150], [80, 20, 200, 140], [150, 60, 280, 150], [50, 90, 250, 155]):
+        p.ell(b, (255, 255, 255, 255), 4)
+    return p.done()
+
+
+def tetes():
+    p = Pen(100, 140)
+    p.poly([(50, 8), (88, 80), (50, 132), (12, 80)], (90, 170, 240, 255), 4)
+    p.ell([12, 52, 88, 130], (90, 170, 240, 255), 4)
+    p.ell([28, 78, 40, 96], (200, 230, 255, 255), 0)
+    return p.done()
+
+
 def kuman():
     p = Pen(160, 160)
     for k in range(10):
@@ -371,7 +395,7 @@ def kuman():
 
 
 BUILD = {
-    "bantal": bantal, "bantal_neutral": bantal, "kuman": kuman, "kuman_neutral": kuman,
+    "pelangi": pelangi, "pelangi_neutral": pelangi, "awan": awan, "awan_neutral": awan, "tetes": tetes, "tetes_neutral": tetes, "bantal": bantal, "bantal_neutral": bantal, "kuman": kuman, "kuman_neutral": kuman,
     "pelita": pelita, "lampu_led": lampu_led, "meja": meja, "dipan": dipan,
     "gunting_kuku": gunting_kuku, "pisau": pisau, "tangan": tangan, "plester": plester,
     "kuku": kuku, "rumah": rumah, "pohon": pohon, "pagar": pagar,
